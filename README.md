@@ -5,13 +5,13 @@
 
 # Por que caiu
 
-**Descubra por que um resultado de marketing caiu antes de mudar qualquer coisa: se a queda é real, onde e quando começou, a causa mais provável e o teste para confirmar.**
+**Descubra por que um resultado de marketing caiu antes de mudar qualquer coisa: se a queda é real, onde e quando começou, que causas foram examinadas e o que fazer, em um relatório claro.**
 
 [English version](README.en.md)
 
 As vendas caem, e a primeira explicação costuma virar decisão: trocar a agência, baixar o preço, aumentar a verba. Se a explicação estiver errada, a empresa paga pela mudança e a queda continua.
 
-Por que caiu é uma skill, um pacote de instruções para agentes de IA. Você envia os números, e a IA investiga na ordem certa: primeiro a queda, depois o lugar, depois a data e só então as causas. Serve para vendas, contatos, anúncios, e-mail, site e redes sociais, no próprio negócio ou no de um cliente.
+Por que caiu é uma skill, um pacote de instruções para agentes de IA. Ela faz um briefing, investiga os números, examina todas as causas que cabem no caso e entrega um relatório. Serve para vendas, contatos, anúncios, e-mail, site e redes sociais, no próprio negócio ou no de um cliente.
 
 ## Exemplo
 
@@ -19,23 +19,37 @@ A dona de uma loja de cadernos quer trocar a agência, porque as vendas caíram 
 
 > **Ela:** "As vendas despencaram em outubro. Acho que é a agência."
 >
-> **IA:** A queda é real: de 41 para cerca de 31 pedidos por semana. Ela está inteira no celular, onde as visitas seguem iguais e menos gente compra. Começou em 05/10, quando entrou a janela de desconto. A mudança da agência veio uma semana antes, e aquela semana foi normal.
+> **IA:** A queda é real: de 116 para 94 pedidos por semana. Ela está inteira no celular, onde as visitas seguem iguais e menos gente compra. Começou em 05/10, quando entrou no site a janela de desconto, a causa mais provável. A mudança da agência não explica a queda: quem não veio de anúncio caiu mais.
 >
 > **O que fazer agora:** desligar a janela só no celular, por duas semanas, e não mudar mais nada.
 
-O [caso completo](skills/por-que-caiu/exemplos/loja-queda-real.md) traz a tabela, as explicações descartadas e o resultado do teste. O [segundo caso](skills/por-que-caiu/exemplos/alcance-sem-queda.md) mostra um alcance que "caiu 47%" em um mês normal.
+Três casos completos, todos fictícios:
+
+- [A loja de cadernos](skills/por-que-caiu/exemplos/loja-relatorio.md): do briefing ao relatório, com as oito causas examinadas e o resultado do teste.
+- [A professora sem planilha](skills/por-que-caiu/exemplos/aulas-sem-planilha.md): só agenda, extrato e memória, com a causa em aberto.
+- [O alcance que "caiu 47%"](skills/por-que-caiu/exemplos/alcance-sem-queda.md): um mês normal comparado com um mês excepcional.
 
 ## Entregas
 
 <img src="assets/chocolat-cena.jpg" alt="Chocolat, sentada, apoia a pata em uma peça vermelha de dominó, em pé no começo de uma longa fila de peças brancas caídas">
 
-1. A queda em uma frase, comparada com a variação normal do número.
-2. O lugar e a data em que ela começou, e o que não caiu.
-3. De três a cinco explicações, com o que cada uma deveria mostrar nos números e o que apareceu.
-4. A causa com o grau de certeza: confirmada, provável, possível ou "não sabemos".
-5. Um teste com uma única mudança, o número esperado e a data de conferir.
+**No começo, a ficha do caso.** O que caiu, o histórico, o que mudou, o que continuou igual, a decisão em jogo e os dados que faltam. As perguntas mudam conforme o resultado: vendas, contatos, anúncios, redes sociais, site, e-mail ou clientes que não voltam.
 
-Se não houve queda, a IA diz isso e para.
+**No fim, o relatório.** A primeira página diz se caiu mesmo, quanto custou, onde e desde quando, a causa com o grau de certeza e o que fazer. Depois vêm:
+
+- os números, comparados com a variação normal;
+- todas as causas examinadas, inclusive as descartadas, com o motivo;
+- a linha do tempo;
+- o que ainda não se sabe;
+- como a investigação foi feita, com fontes, períodos, contas e limites.
+
+Junto vai um resumo de cinco linhas para encaminhar. Se não houve queda, a IA diz isso em um relatório curto.
+
+## Como a causa é avaliada
+
+Cada causa passa por seis provas: começou antes da queda? Atinge o pedaço que caiu? Explica o que não caiu? Tem tamanho para isso? As outras foram descartadas? O número voltou quando ela foi retirada, ou o defeito foi visto acontecer?
+
+As respostas definem o grau: confirmada, provável, possível, descartada ou não verificada. A [tabela completa](skills/por-que-caiu/references/provas.md) diz o que cada grau exige. As contas são feitas por um [programa](skills/por-que-caiu/scripts/contas.py) que acompanha a skill, com o método de um [manual público do NIST](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm), o instituto de padrões dos Estados Unidos.
 
 ## Como usar
 
@@ -54,8 +68,9 @@ Inclua de oito a doze períodos anteriores à queda e conte o que mudou perto de
 - **Coincidência de datas não prova a causa.** Sem um teste ou uma comparação, o grau máximo costuma ser "provável".
 - **Com poucos dados, a resposta pode ser "não sabemos".** Nesse caso, ela indica o dado que falta.
 - **Nada é alterado por conta própria.** Verba, campanha e preço seguem com você.
+- **Uma queda pequena pode passar.** Com oito semanas de histórico e oscilação de 10%, a conta percebe metade das quedas de 20%.
 
-O [teste](TESTES.md) feito até agora é pequeno: quatro planilhas fictícias com causa sorteada, todas identificadas. Ainda falta o uso em um negócio real.
+Os [testes](TESTES.md) usam dez planilhas fictícias, lidas pela mesma IA que escreveu a skill. Ela chegou ao padrão certo nas dez. Ainda falta o uso em um negócio real.
 
 ## Instalação
 

@@ -1,20 +1,62 @@
 # As contas
 
-Três contas resolvem a maioria dos casos. Os números abaixo são inventados.
+O programa `scripts/contas.py` faz todas elas a partir de uma planilha em CSV. Ele só precisa do Python, sem instalar mais nada.
 
-## A variação normal
+```bash
+# a queda e a faixa normal
+python3 scripts/contas.py dados.csv --periodo semana --valor pedidos --inicio 2026-10-05
 
-Pegue de oito a doze períodos anteriores e comparáveis. Anote o menor, o maior e a mediana, que é o valor do meio depois de ordenar.
+# etapas e pedaços
+python3 scripts/contas.py dados.csv --periodo semana --valor pedidos --base visitas \
+    --cortes aparelho,origem,aparelho+origem --inicio 2026-10-05
 
-- **Dentro da faixa:** trate como oscilação, a menos que a direção se repita. Quatro ou mais períodos seguidos piorando merecem investigação, mesmo dentro da faixa.
-- **Fora da faixa por um período:** sinal de alerta. Confira a medição e espere mais um período, se a espera for barata.
-- **Fora da faixa por dois ou mais:** investigue.
+# um pedaço sozinho
+python3 scripts/contas.py dados.csv --periodo semana --valor pedidos --so aparelho=celular --inicio 2026-10-05
+```
 
-Com menos de seis períodos, a faixa é fraca. Diga isso.
+Se a pessoa mandar foto ou texto, monte o CSV, mostre a tabela lida e peça para conferir antes de calcular. Leia os avisos no fim do resultado. Sem poder executar código, faça as contas abaixo e mostre cada uma.
 
-### Quando são contagens pequenas
+Os números desta página são inventados.
 
-Pedidos, contatos e matrículas variam por acaso. Regra de bolso: a contagem de um período costuma oscilar até **duas vezes a raiz quadrada** do valor esperado, para mais ou para menos.
+## 1. A faixa normal
+
+Todo número sobe e desce. A faixa mostra até onde ele costumava ir antes da queda.
+
+1. Separe de oito a doze períodos anteriores, comparáveis entre si.
+2. Calcule a média.
+3. Calcule a diferença entre cada período e o seguinte, sem o sinal. Tire a média dessas diferenças.
+4. Multiplique essa média por 2,66. Some à média do passo 2 e subtraia dela.
+
+Exemplo, com 41, 38, 44, 40, 43, 39, 42 e 41 pedidos: a média é 41, e a diferença média é 3,43. A faixa vai de 31,9 a 50,1.
+
+É o cálculo do gráfico de controle para valores individuais, usado na indústria desde o século passado. O manual do [NIST](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm), instituto de padrões dos Estados Unidos, escreve o 2,66 como 3 ÷ 1,128.
+
+### Quando dizer que caiu
+
+| O que se vê | O que concluir |
+| --- | --- |
+| Dois ou mais períodos abaixo da faixa | Queda confirmada |
+| A média dos períodos novos abaixo da faixa para a média, que o programa calcula | Queda confirmada, mesmo que cada período caiba na faixa |
+| Oito períodos seguidos abaixo da média antiga | Queda confirmada, do tipo ladeira. A regra dos oito pontos é uma das [regras da Western Electric](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm) |
+| Um período abaixo da faixa | Alerta. Confira a medição e espere mais um, se a espera for barata |
+| Tudo dentro da faixa | Sem queda demonstrada |
+
+Isso vale depois de conferir a medição e a comparação, no passo 1 da investigação.
+
+**O que a faixa deixa passar.** Simulamos 20 mil séries com oito semanas antes, três depois e oscilação típica de 10%. Sem queda nenhuma, a regra deu alarme falso em cerca de 1% delas. Com uma queda verdadeira de 20%, ela percebeu metade. Com 30%, percebeu 85%. Por isso, "sem queda demonstrada" não garante que está tudo bem. Se a pessoa sente a queda no caixa, junte mais semanas.
+
+A faixa para a média é uma extensão nossa, com a mesma medida de variação. Ela supõe que um período não puxa o outro. Com menos de oito períodos de referência, as faixas são fracas. Escreva isso no relatório.
+
+### Onde a faixa engana
+
+- **Época do ano.** Se dezembro é sempre o dobro, compare com dezembro. Use a variação em relação ao mesmo mês do ano anterior.
+- **Tendência.** Se o número já vinha subindo ou caindo, a média fica velha. Diga qual era a direção.
+- **Períodos misturados.** Promoção, feriado e semana incompleta saem da referência, com `--ignorar`, e o relatório registra quais saíram.
+- **Data escolhida a dedo.** Quem escolhe o início olhando o pior ponto exagera a queda. Na mesma simulação, o alarme falso passou de 1% para quase 4%. Teste um período antes e um depois.
+
+### Quando os números são pequenos
+
+Com menos de uns vinte casos por período, some períodos. Regra de bolso para contagens: a oscilação por acaso vai até cerca de duas vezes a raiz quadrada do valor esperado.
 
 | Esperado | Oscila por acaso entre, mais ou menos |
 | --- | --- |
@@ -23,53 +65,57 @@ Pedidos, contatos e matrículas variam por acaso. Regra de bolso: a contagem de 
 | 100 | 80 e 120 |
 | 400 | 360 e 440 |
 
-Passar de 16 para 11 contatos parece uma queda de 31% e cabe no acaso. Some semanas para enxergar melhor.
+Passar de 16 para 11 contatos dá 31% a menos e cabe no acaso.
 
-A regra serve para eventos independentes entre si, como pedidos de pessoas diferentes. A oscilação real costuma ser maior, porque há feriado, clima e campanha. Não use em dinheiro, alcance ou visualizações: ali vale a faixa do histórico.
+## 2. A etapa que piorou
 
-## As partes do resultado
+Escreva o resultado como uma multiplicação. A conta de cada tipo está em `resultados.md`.
 
-Escreva o resultado como uma multiplicação:
+O programa separa duas coisas: quanto da mudança veio da **quantidade**, porque chegou menos gente, e quanto veio da **proporção**, porque quem chegou comprou menos. As duas somadas dão a mudança inteira.
 
-- Vendas = visitas × proporção que compra × valor médio
-- Contatos de anúncio = verba ÷ custo por clique × proporção que deixa contato
-- Cliques de e-mail = entregues × proporção que clica
-- Faturamento de serviço = clientes ativos × visitas por cliente × valor médio
+Exemplo: de 10.000 visitas com 2,0% de compra para 9.500 com 1,5%. Os pedidos caem de 200 para 142,5.
 
-Para saber qual parte pesou, troque uma de cada vez e mantenha as outras no valor antigo:
+- Quantidade: 500 visitas a menos × 2,0% = 10 pedidos a menos.
+- Proporção: 9.500 × 0,5 ponto = 47,5 pedidos a menos.
 
-| | Antes | Depois | Se só isto tivesse mudado |
-| --- | --- | --- | --- |
-| Visitas | 10.000 | 9.500 | 10.000 → 9.500: vendas cairiam 5% |
-| Proporção que compra | 2,0% | 1,5% | vendas cairiam 25% |
-| Valor médio | R$ 100 | R$ 102 | vendas subiriam 2% |
+A soma é 57,5. A compra é a etapa a investigar.
 
-Vendas: de R$ 20.000 para R$ 14.535, queda de 27,3%. As partes não somam exatamente o total, porque se multiplicam. Diga "a proporção que compra responde pela maior parte", sem inventar uma divisão exata.
-
-## Quanto cada pedaço explica
-
-Para resultados que se somam, como pedidos por canal:
+## 3. O pedaço que caiu
 
 > parte da queda = (antes do pedaço − depois do pedaço) ÷ (antes do total − depois do total)
 
-Total de 200 para 150 pedidos. Instagram de 80 para 40: explica 40 dos 50 perdidos, ou 80%. O resto se divide entre os outros canais.
+Total de 200 para 150 pedidos. Instagram de 80 para 40. Ele explica 40 dos 50 perdidos, ou 80%, e pesava 40% das vendas. O Instagram perdeu o dobro do que o peso dele explicaria: é uma pista.
 
-Se um pedaço subiu, o outro pode explicar mais de 100%. Está certo. Mostre os números em vez da porcentagem.
+Se ele já pesasse 80%, teria caído como todo o resto, e a pista seria nenhuma. Compare sempre as duas colunas.
 
-Compare sempre com o tamanho do pedaço. Se o Instagram já era 80% das vendas e explica 80% da queda, ela está espalhada por igual, e o canal não é a pista.
+Quando outro pedaço cresce, a parte passa de 100%. Está certo. Mostre os números absolutos junto.
 
-## Quando a mistura engana
+Olhe de novo a faixa normal dentro do pedaço, com `--so`. No total, uma queda forte em um pedaço aparece fraca.
+
+**Cuidado com muitos cortes.** Quem olha vinte pedaços vai achar um ruim por acaso. Fique com o corte que tem motivo, base grande e data que combina.
+
+## 4. A mistura
 
 | | Visitas antes | Compra | Visitas depois | Compra |
 | --- | --- | --- | --- | --- |
-| Quem já conhece a marca | 5.000 | 4,0% | 5.000 | 4,0% |
-| Quem chega por anúncio | 5.000 | 1,0% | 15.000 | 1,0% |
+| Já conhece a marca | 5.000 | 4,0% | 5.000 | 4,0% |
+| Chega por anúncio | 5.000 | 1,0% | 15.000 | 1,0% |
 | **Total** | **10.000** | **2,5%** | **20.000** | **1,75%** |
 
-A proporção geral caiu de 2,5% para 1,75%, e nenhum grupo piorou. Os pedidos subiram de 250 para 350. Entrou mais gente do grupo que compra menos. A pergunta passa a ser se as visitas novas compensam o que custaram.
+A proporção geral caiu, e nenhum grupo piorou. Os pedidos subiram de 250 para 350. A pergunta passa a ser se as visitas novas pagam o que custaram.
 
-Sempre que uma média ou proporção cair, abra os grupos antes de procurar a causa.
+O programa mostra o efeito da mistura em cada corte quando recebe `--base`.
 
-## Períodos que ainda não fecharam
+## 5. Quanto custou
 
-Os últimos dias quase sempre parecem piores. O pedido ainda não foi pago, o contato ainda não virou venda, a plataforma ainda não atribuiu a compra. Compare períodos com a mesma idade: a semana passada, vista sete dias depois, com a anterior, também vista sete dias depois. Se não der, deixe o período recente fora.
+> custo da queda por período = receita média antes − receita média depois
+
+Multiplique pelos períodos que já passaram. Diga "receita que deixou de entrar em relação à média anterior". É uma estimativa: ninguém sabe o que teria acontecido sem a queda. Se a pessoa informar a margem, mostre também o lucro que deixou de entrar.
+
+Compare esse valor com o preço de cada saída. Uma queda de R$ 300 por mês não justifica refazer o site.
+
+## 6. Períodos que ainda não fecharam
+
+Os últimos dias quase sempre parecem piores. O pedido ainda não foi pago, a proposta ainda está aberta, a ferramenta ainda está processando. O Google Analytics avisa que o processamento pode levar de [24 a 48 horas](https://support.google.com/analytics/answer/11198161?hl=en) e que os dados podem mudar nesse prazo.
+
+Compare períodos com a mesma idade ou deixe os recentes fora.

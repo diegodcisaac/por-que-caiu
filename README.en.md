@@ -5,7 +5,7 @@
 
 # Por que caiu
 
-**Find out why a marketing result dropped before you change anything: whether the drop is real, where and when it began, the most likely cause and the test to confirm it.**
+**Find out why a marketing result dropped before you change anything: whether the drop is real, where and when it began, which causes were examined and what to do, in a clear report.**
 
 [Versão em português](README.md)
 
@@ -13,7 +13,7 @@
 
 Sales drop, and the first explanation tends to become a decision: change agencies, cut the price, raise the budget. If the explanation is wrong, the company pays for the change and the drop continues.
 
-Por que caiu is a skill, a package of instructions for AI agents. You send the numbers, and the AI investigates in the right order: first the drop, then the place, then the date, and only then the causes. It works for sales, leads, ads, email, websites and social media, in your own business or a client's.
+Por que caiu is a skill, a package of instructions for AI agents. It runs a briefing, investigates the numbers, examines every cause that fits the case and delivers a report. It works for sales, leads, ads, email, websites and social media, in your own business or a client's.
 
 ## Example
 
@@ -21,23 +21,37 @@ The owner of a notebook store wants to change agencies, because sales dropped af
 
 > **Owner:** "Sales plunged in October. I think it's the agency."
 >
-> **AI:** The drop is real: from 41 to about 31 orders a week. All of it is on mobile, where visits are unchanged and fewer people buy. It began on October 5, when the discount pop-up went live. The agency's change came a week earlier, and that week was normal.
+> **AI:** The drop is real: from 116 to 94 orders a week. All of it is on mobile, where visits are unchanged and fewer people buy. It began on October 5, when the discount pop-up went live, the most likely cause. The agency's change does not explain the drop: orders that did not come from ads fell further.
 >
 > **What to do now:** turn the pop-up off on mobile only, for two weeks, and change nothing else.
 
-The [full case](skills/por-que-caiu/exemplos/loja-queda-real.md) includes the table, the discarded explanations and the result of the test. The [second case](skills/por-que-caiu/exemplos/alcance-sem-queda.md) shows a reach that "dropped 47%" in a normal month. Both are in Portuguese.
+Three full cases, all fictional and in Portuguese:
+
+- [The notebook store](skills/por-que-caiu/exemplos/loja-relatorio.md): from briefing to report, with the eight causes examined and the result of the test.
+- [The teacher with no spreadsheet](skills/por-que-caiu/exemplos/aulas-sem-planilha.md): only a diary, a bank statement and memory, with the cause left open.
+- [The reach that "dropped 47%"](skills/por-que-caiu/exemplos/alcance-sem-queda.md): a normal month compared with an exceptional one.
 
 ## Deliverables
 
 <img src="assets/chocolat-cena.jpg" alt="Chocolat sits with a paw on a red domino, standing at the start of a long line of fallen white ones">
 
-1. The drop in one sentence, compared with the number's normal variation.
-2. The place and date where it began, and what did not drop.
-3. Three to five explanations, with what each one should show in the numbers and what appeared.
-4. The cause with its degree of certainty: confirmed, probable, possible or "we don't know".
-5. A test with a single change, the expected number and the date to check it.
+**At the start, the case file.** What dropped, its history, what changed, what stayed the same, the decision at stake and the missing data. The questions change with the result: sales, leads, ads, social media, website, email or customers who do not return.
 
-If there was no drop, the AI says so and stops.
+**At the end, the report.** The first page says whether it really dropped, what it cost, where and since when, the cause with its degree of certainty and what to do. Then come:
+
+- the numbers, compared with their normal variation;
+- every cause examined, including the discarded ones, with the reason;
+- the timeline;
+- what is still unknown;
+- how the investigation was done, with sources, periods, calculations and limits.
+
+A five-line summary to forward comes with it. If there was no drop, the AI says so in a short report.
+
+## How a cause is judged
+
+Each cause goes through six checks: did it start before the drop? Does it affect the part that dropped? Does it explain what did not drop? Is it big enough? Were the others discarded? Did the number recover when it was removed, or was the fault seen happening?
+
+The answers set the degree: confirmed, probable, possible, discarded or not verified. The [full table](skills/por-que-caiu/references/provas.md), in Portuguese, says what each degree requires. The calculations are done by a [program](skills/por-que-caiu/scripts/contas.py) that comes with the skill, using the method in a [public NIST handbook](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm).
 
 ## How to use it
 
@@ -56,8 +70,9 @@ Include eight to twelve periods from before the drop and mention what changed ar
 - **Matching dates do not prove the cause.** Without a test or a comparison, the highest degree is usually "probable".
 - **With little data, the answer may be "we don't know".** In that case, it names the missing data.
 - **Nothing is changed on its own.** Budget, campaign and price stay with you.
+- **A small drop can go unnoticed.** With eight weeks of history and 10% variation, the calculation catches half of all 20% drops.
 
-The [test](TESTES.md) so far is small: four fictional spreadsheets with a randomly drawn cause, all identified. Use in a real business is still to come.
+The [tests](TESTES.md) use ten fictional spreadsheets, read by the same AI that wrote the skill. It reached the right pattern in all ten. Use in a real business is still to come.
 
 ## Installation
 

@@ -12,16 +12,30 @@
 - mudar uma coisa por vez;
 - conferir de novo com o critério do início e registrar a causa.
 
-**O que mudou para servir ao marketing:**
+**O que é próprio desta skill:**
 
-- o sinal confiável deixou de ser um teste de programa e passou a ser o número comparado com a sua variação normal, com medição e época do ano conferidas;
-- "não houve queda" virou um resultado completo;
-- entraram as partes do resultado, o peso de cada pedaço e o efeito da mistura;
-- entraram a linha do tempo, a lista de explicações comuns e os quatro graus de certeza, porque um defeito se repete quando se quer, e uma semana de vendas não;
-- o conserto virou um teste com número esperado e data;
-- entraram o caminho para quem tem poucos dados e os exemplos.
+- o briefing em oito pontos, a ficha do caso e as perguntas por tipo de resultado;
+- a conferência da queda contra a variação normal, com "sem queda demonstrada" como resultado completo;
+- os desenhos de queda, as seis famílias de causas e a pesquisa fora da empresa;
+- as seis provas e os graus de certeza, porque um defeito de programa se repete quando se quer, e uma semana de vendas não;
+- o modelo do relatório, o programa das contas e os exemplos.
 
-As contas de decomposição, de mistura e de oscilação de contagens são estatística básica, de uso comum.
+## As fontes do método
+
+Lidas em 31/12/2026.
+
+| O que usamos | Fonte |
+| --- | --- |
+| Faixa normal, pelo gráfico de valores individuais | [NIST, e-Handbook of Statistical Methods, 6.3.2.2](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc322.htm) |
+| Oito períodos seguidos do mesmo lado da média | [NIST, 6.3.2](https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc32.htm), que descreve as regras da Western Electric |
+| Listar todas as hipóteses e procurar o que derruba cada uma | Richards J. Heuer Jr., *Psychology of Intelligence Analysis*, capítulo 8, CIA, 1999 |
+| A causa vem antes do efeito, entre outros sinais | [Austin Bradford Hill, 1965](https://pmc.ncbi.nlm.nih.gov/articles/PMC4291332/) |
+| Comparar o que caiu com o que não caiu | Análise "é / não é", de Charles Kepner e Benjamin Tregoe, conhecida aqui por fontes secundárias |
+| Cuidado com o retorno atribuído a anúncios | [Blake, Nosko e Tadelis](https://www.nber.org/papers/w20171), resumo lido |
+| Limite dos testes de publicidade | [Lewis e Rao, 2015](https://econpapers.repec.org/RePEc:oup:qjecon:v:130:y:2015:i:4:p:1941-1973), resumo lido |
+| Desenhos de queda na busca | [Google, Debugging drops in Google Search traffic](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops) |
+
+A faixa para a média de vários períodos, as seis provas e os limites de cada grau foram montados para esta skill. Ainda não passaram por avaliação de especialistas em estatística. As contas de etapas, pedaços e mistura são de uso comum.
 
 ## Skills semelhantes
 
