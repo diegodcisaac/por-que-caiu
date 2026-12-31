@@ -1,0 +1,21 @@
+{
+  "name": "por-que-caiu",
+  "description": "Descubra por que um resultado de marketing caiu antes de mudar qualquer coisa: se a queda é real, onde e quando começou, a causa mais provável e o teste para confirmar.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Diego Isaac",
+    "url": "https://github.com/diegodcisaac"
+  },
+  "homepage": "https://github.com/diegodcisaac/por-que-caiu",
+  "repository": "https://github.com/diegodcisaac/por-que-caiu",
+  "license": "MIT",
+  "keywords": [
+    "marketing",
+    "diagnostico",
+    "queda-de-vendas",
+    "metricas",
+    "analise-de-causa",
+    "performance-drop",
+    "root-cause-analysis"
+  ]
+}
